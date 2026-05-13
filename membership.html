@@ -1,0 +1,134 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Membership</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">R</span>
+      <span>RATIONAL GYM</span>
+    </a>
+    <button class="menu-toggle" aria-label="Open Menu">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="classes.html">Classes</a>
+      <a href="membership.html" class="active">Membership</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <button class="profile-btn" id="profileBtn" aria-label="Profile">👤</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section membership">
+      <div style="max-width: 920px; margin: 0 auto 40px; text-align: center;">
+        <h1 class="title">START YOUR RATIONAL JOURNEY</h1>
+        <div class="steps"><span>1 Plan</span><span>2 Information</span><span>3 Schedule</span></div>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card">
+          <h3>ESSENTIALS</h3>
+          <strong>₱350/MONTH</strong>
+          <ul>
+            <li>24/7 gym access</li>
+            <li>Member lounge</li>
+            <li>Initial fitness assessment</li>
+          </ul>
+          <button class="btn btn-outline account-open" data-plan="Essentials">CHOOSE PLAN</button>
+        </article>
+        <article class="price-card popular">
+          <span class="popular-tag">POPULAR</span>
+          <h3>PRO PERFORMANCE</h3>
+          <strong>₱500/MONTH</strong>
+          <ul>
+            <li>All essential benefits</li>
+            <li>Expert coach consultation</li>
+            <li>Weekly group classes</li>
+          </ul>
+          <button class="btn btn-yellow account-open" data-plan="Pro Performance">CHOOSE PLAN</button>
+        </article>
+        <article class="price-card">
+          <h3>ELITE TRANSFORMATION</h3>
+          <strong>₱1,000/MONTH</strong>
+          <ul>
+            <li>All pro benefits</li>
+            <li>Personalized training plan</li>
+            <li>Monthly in-body scan</li>
+            <li>Priority support</li>
+          </ul>
+          <button class="btn btn-outline account-open" data-plan="Elite Transformation">CHOOSE PLAN</button>
+        </article>
+      </div>
+
+      <form class="account-form" id="accountForm">
+        <h3>CREATE YOUR ACCOUNT HERE</h3>
+        <input required id="accountName" placeholder="Full Name">
+        <input required type="email" id="accountEmail" placeholder="Email Address">
+        <input required type="email" id="accountEmailConfirm" placeholder="Confirm Email">
+        <input required type="password" id="accountPassword" placeholder="Password">
+        <input required type="password" id="accountPasswordConfirm" placeholder="Confirm Password">
+        <div class="plan-selection">Selected plan: <strong id="selectedPlanName">None</strong></div>
+        <input type="hidden" id="accountPlan" name="plan">
+        <button class="btn btn-yellow large" type="submit">CREATE</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>© 2026 Rational Gym | Privacy Policy | Terms of Service</footer>
+
+  <div class="overlay" id="profileOverlay" aria-hidden="true">
+    <aside class="side-panel profile-panel">
+      <button class="close-btn" data-close="profileOverlay">×</button>
+      <h2>Profile</h2>
+      <div class="profile-login-form" id="profileLoginPanel">
+        <div class="profile-login-header">
+          <h3>Welcome back</h3>
+          <p>Log in with your email and password to access your membership dashboard.</p>
+        </div>
+        <input id="loginEmail" type="email" placeholder="Email Address" />
+        <input id="loginPassword" type="password" placeholder="Password" />
+        <div class="profile-actions">
+          <button type="button" class="btn btn-yellow" id="loginBtn">Log In</button>
+          <button type="button" class="btn btn-outline" id="profileCancelBtn">Cancel</button>
+        </div>
+        <p class="profile-note">No account yet? <a href="#accountForm">Create an account</a> in the membership section below, then log in here.</p>
+      </div>
+      <div id="profileDetailsPanel" class="hidden">
+        <div class="profile-box"><span class="avatar">R</span><div><h3 id="profileName">Rational Gym Member</h3><p id="profilePlan">No plan selected • Active</p></div></div>
+        <div class="profile-actions">
+          <button class="btn btn-outline" id="editProfileBtn">Change Information</button>
+          <button class="btn btn-yellow" id="logoutBtn">Log Out</button>
+        </div>
+        <form class="profile-edit-form hidden" id="profileEditForm">
+          <h3>Edit Profile</h3>
+          <input id="editName" placeholder="Full Name" />
+          <label for="editPlan">Membership Plan</label>
+          <select id="editPlan">
+            <option value="">Select plan</option>
+            <option value="Essentials">Essentials</option>
+            <option value="Pro Performance">Pro Performance</option>
+            <option value="Elite Transformation">Elite Transformation</option>
+          </select>
+          <label for="editPassword">New Password</label>
+          <input id="editPassword" type="password" placeholder="New Password" />
+          <input id="editPasswordConfirm" type="password" placeholder="Confirm New Password" />
+          <div class="profile-actions">
+            <button type="button" class="btn btn-yellow" id="saveProfileBtn">Save Changes</button>
+            <button type="button" class="btn btn-outline" id="cancelEditBtn">Cancel</button>
+          </div>
+        </form>
+        <h3>My Schedule</h3>
+        <div id="profileSchedule" class="profile-schedule"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

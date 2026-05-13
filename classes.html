@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">R</span>
+      <span>RATIONAL GYM</span>
+    </a>
+    <button class="menu-toggle" aria-label="Open Menu">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="classes.html" class="active">Classes</a>
+      <a href="membership.html">Membership</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <button class="profile-btn" id="profileBtn" aria-label="Profile">👤</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-bg"></div>
+      <div class="hero-content reveal">
+        <h1>OUR CLASSES</h1>
+        <p>Discover the perfect workout for your fitness journey.</p>
+        <div class="hero-actions">
+          <a class="btn btn-yellow" href="#upcoming">Explore Classes</a>
+          <a class="btn btn-outline" href="#schedule">Book Now</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section upcoming" id="upcoming">
+      <p class="eyebrow reveal">THIS WEEK’S SELECT</p>
+      <h2 class="title gold reveal">UPCOMING CLASSES</h2>
+      <div class="upcoming-grid" id="upcomingGrid"></div>
+    </section>
+
+    <section class="section classes" id="classes">
+      <p class="eyebrow reveal">Find the right workout for you.</p>
+      <h2 class="title reveal">EXPLORE CLASSES</h2>
+      <div class="class-grid" id="classGrid"></div>
+      <div class="featured reveal">
+        <img src="images/strength-basics.png" alt="Featured Strength Basics">
+        <div>
+          <span class="pill">FEATURED CLASS</span>
+          <h3>STRENGTH BASICS</h3>
+          <p>Perfect for beginners — learn proper form and build a strong foundation.</p>
+          <button class="btn btn-yellow details-trigger" data-id="strength">View Details</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section schedule" id="schedule">
+      <h2 class="title reveal">FULL WEEKLY SCHEDULE</h2>
+      <div class="days reveal" id="dayTabs"></div>
+      <div class="schedule-grid" id="scheduleGrid"></div>
+    </section>
+
+    <section class="section classes-only" id="classes-only">
+      <div class="section-summary reveal">
+        <p class="eyebrow">WELCOME TO OUR CLASS HUB</p>
+        <h2 class="title">Choose your training path and book with confidence.</h2>
+        <p class="section-copy">Browse our featured sessions, review the full weekly schedule, and join a class directly from this page.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Rational Gym | Privacy Policy | Terms of Service</footer>
+
+  <div class="overlay" id="detailsOverlay" aria-hidden="true">
+    <aside class="side-panel details-panel">
+      <button class="close-btn" data-close="detailsOverlay">×</button>
+      <div id="detailsContent"></div>
+    </aside>
+  </div>
+
+  <div class="overlay" id="joinOverlay" aria-hidden="true">
+    <aside class="side-panel join-panel">
+      <button class="close-btn" data-close="joinOverlay">×</button>
+      <div id="joinContent"></div>
+    </aside>
+  </div>
+
+  <div class="overlay" id="successOverlay" aria-hidden="true">
+    <aside class="success-card">
+      <button class="close-btn" data-close="successOverlay">×</button>
+      <div id="successContent"></div>
+    </aside>
+  </div>
+
+  <div class="overlay" id="profileOverlay" aria-hidden="true">
+    <aside class="side-panel profile-panel">
+      <button class="close-btn" data-close="profileOverlay">×</button>
+      <h2>Profile</h2>
+      <div class="profile-login-form" id="profileLoginPanel">
+        <div class="profile-login-header">
+          <h3>Welcome back</h3>
+          <p>Log in with your email and password to access your membership dashboard.</p>
+        </div>
+        <input id="loginEmail" type="email" placeholder="Email Address" />
+        <input id="loginPassword" type="password" placeholder="Password" />
+        <div class="profile-actions">
+          <button type="button" class="btn btn-yellow" id="loginBtn">Log In</button>
+          <button type="button" class="btn btn-outline" id="profileCancelBtn">Cancel</button>
+        </div>
+        <p class="profile-note">No account yet? <a href="membership.html">Create an account</a> on the membership page, then log in here.</p>
+      </div>
+      <div id="profileDetailsPanel" class="hidden">
+        <div class="profile-box"><span class="avatar">R</span><div><h3 id="profileName">Rational Gym Member</h3><p id="profilePlan">No plan selected • Active</p></div></div>
+        <div class="profile-actions">
+          <button class="btn btn-outline" id="editProfileBtn">Change Information</button>
+          <button class="btn btn-yellow" id="logoutBtn">Log Out</button>
+        </div>
+        <form class="profile-edit-form hidden" id="profileEditForm">
+          <h3>Edit Profile</h3>
+          <input id="editName" placeholder="Full Name" />
+          <label for="editPlan">Membership Plan</label>
+          <select id="editPlan">
+            <option value="">Select plan</option>
+            <option value="Essentials">Essentials</option>
+            <option value="Pro Performance">Pro Performance</option>
+            <option value="Elite Transformation">Elite Transformation</option>
+          </select>
+          <label for="editPassword">New Password</label>
+          <input id="editPassword" type="password" placeholder="New Password" />
+          <input id="editPasswordConfirm" type="password" placeholder="Confirm New Password" />
+          <div class="profile-actions">
+            <button type="button" class="btn btn-yellow" id="saveProfileBtn">Save Changes</button>
+            <button type="button" class="btn btn-outline" id="cancelEditBtn">Cancel</button>
+          </div>
+        </form>
+        <h3>My Schedule</h3>
+        <div id="profileSchedule" class="profile-schedule"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

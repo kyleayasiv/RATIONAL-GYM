@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rational Gym</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <a class="brand" href="index.html" aria-label="Rational Gym Home"><span class="brand-mark">R</span><span>RATIONAL GYM</span></a>
+    <button class="menu-toggle" aria-label="Open Menu">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="classes.html">Classes</a>
+      <a href="membership.html">Membership</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <button class="profile-btn" id="profileBtn" aria-label="Profile">👤</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-bg"></div>
+      <div class="hero-content reveal">
+        <h1>STRONGER<br>MINDS.<br>STRONGER<br>BODY.</h1>
+        <p>A community gym inspiring the youth to stay active, build confidence, and live healthier every day.</p>
+        <div class="hero-actions">
+          <a class="btn btn-yellow" href="membership.html">Join Today</a>
+          <a class="btn btn-outline" href="classes.html">Explore Classes</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="offers section">
+      <h2 class="title reveal">WHAT WE OFFER</h2>
+      <div class="offers-grid">
+        <article class="offer-card big-offer reveal">
+          <img src="https://www.figma.com/api/mcp/asset/db5ee929-196a-429e-93bb-a6a3d0c7131e" alt="Youth programs">
+          <div><h3>YOUTH PROGRAMS</h3><p>Fun and challenging workouts designed for young athletes.</p></div>
+        </article>
+        <div class="offer-side">
+          <article class="mini-offer reveal"><img src="https://www.figma.com/api/mcp/asset/d4079b16-0a81-4463-925b-94965b877638" alt="Expert coaches"><div><h3>EXPERT COACHES</h3><p>Guidance and support to help you improve and stay safe.</p></div></article>
+          <article class="mini-offer reveal"><img src="https://www.figma.com/api/mcp/asset/220c9a01-9fe1-4812-8745-bb9fb9126115" alt="Community events"><div><h3>COMMUNITY EVENTS</h3><p>Connect, compete, and grow together.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div><h2>READY TO START YOUR JOURNEY?</h2><p>Free Forever: Access all basic features and community support without spending a dime. Pro Trial: Experience the full power of our premium toolkit with a 14-day free trial.</p></div>
+      <a class="btn btn-outline large" href="classes.html">Explore Classes</a>
+    </section>
+  </main>
+
+  <footer>© 2026 Rational Gym | Privacy Policy | Terms of Service</footer>
+
+  <div class="overlay" id="profileOverlay" aria-hidden="true">
+    <aside class="side-panel profile-panel">
+      <button class="close-btn" data-close="profileOverlay">×</button>
+      <h2>Profile</h2>
+      <div class="profile-login-form" id="profileLoginPanel">
+        <div class="profile-login-header">
+          <h3>Welcome back</h3>
+          <p>Log in with your email and password to access your membership dashboard.</p>
+        </div>
+        <input id="loginEmail" type="email" placeholder="Email Address" />
+        <input id="loginPassword" type="password" placeholder="Password" />
+        <div class="profile-actions">
+          <button type="button" class="btn btn-yellow" id="loginBtn">Log In</button>
+          <button type="button" class="btn btn-outline" id="profileCancelBtn">Cancel</button>
+        </div>
+        <p class="profile-note">No account yet? <a href="membership.html">Create an account</a> on the membership page, then log in here.</p>
+      </div>
+      <div id="profileDetailsPanel" class="hidden">
+        <div class="profile-box"><span class="avatar">R</span><div><h3 id="profileName">Rational Gym Member</h3><p id="profilePlan">No plan selected • Active</p></div></div>
+        <div class="profile-actions">
+          <button class="btn btn-outline" id="editProfileBtn">Change Information</button>
+          <button class="btn btn-yellow" id="logoutBtn">Log Out</button>
+        </div>
+        <form class="profile-edit-form hidden" id="profileEditForm">
+          <h3>Edit Profile</h3>
+          <input id="editName" placeholder="Full Name" />
+          <label for="editPlan">Membership Plan</label>
+          <select id="editPlan">
+            <option value="">Select plan</option>
+            <option value="Essentials">Essentials</option>
+            <option value="Pro Performance">Pro Performance</option>
+            <option value="Elite Transformation">Elite Transformation</option>
+          </select>
+          <label for="editPassword">New Password</label>
+          <input id="editPassword" type="password" placeholder="New Password" />
+          <input id="editPasswordConfirm" type="password" placeholder="Confirm New Password" />
+          <div class="profile-actions">
+            <button type="button" class="btn btn-yellow" id="saveProfileBtn">Save Changes</button>
+            <button type="button" class="btn btn-outline" id="cancelEditBtn">Cancel</button>
+          </div>
+        </form>
+        <h3>My Schedule</h3>
+        <div id="profileSchedule" class="profile-schedule"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

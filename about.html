@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">R</span>
+      <span>RATIONAL GYM</span>
+    </a>
+    <button class="menu-toggle" aria-label="Open Menu">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="classes.html">Classes</a>
+      <a href="membership.html">Membership</a>
+      <a href="about.html" class="active">About</a>
+      <a href="contact.html">Contact</a>
+      <button class="profile-btn" id="profileBtn" aria-label="Profile">👤</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section about">
+      <div style="max-width: 920px; margin: 0 auto 60px; text-align: center;">
+        <h1 class="title">WHO WE ARE?</h1>
+        <p style="font-weight: 800; color: var(--cream); line-height: 1.8;">Founded on the principle of rational holistic health, our mission is to make wellness accessible, structured, and effective. We believe in evidence-based training and mindfulness to rebuild resilient bodies and minds.</p>
+      </div>
+      <div class="about-grid">
+        <article class="about-card">
+          <h3>MIND-BODY INTEGRATION</h3>
+          <p>Our proprietary approach combines mental coaching with physical training for a holistic experience.</p>
+        </article>
+        <article class="about-card">
+          <h3>EVIDENCE-BASED PRACTICES</h3>
+          <p>We cut through fitness myths with science-backed methodology to ensure optimal results.</p>
+        </article>
+        <article class="about-card">
+          <h3>VIBRANT COMMUNITY</h3>
+          <p>Rational Gym is more than just a facility; it is a supportive community of like-minded individuals.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Rational Gym | Privacy Policy | Terms of Service</footer>
+
+  <div class="overlay" id="profileOverlay" aria-hidden="true">
+    <aside class="side-panel profile-panel">
+      <button class="close-btn" data-close="profileOverlay">×</button>
+      <h2>Profile</h2>
+      <div class="profile-login-form" id="profileLoginPanel">
+        <div class="profile-login-header">
+          <h3>Welcome back</h3>
+          <p>Log in with your email and password to access your membership dashboard.</p>
+        </div>
+        <input id="loginEmail" type="email" placeholder="Email Address" />
+        <input id="loginPassword" type="password" placeholder="Password" />
+        <div class="profile-actions">
+          <button type="button" class="btn btn-yellow" id="loginBtn">Log In</button>
+          <button type="button" class="btn btn-outline" id="profileCancelBtn">Cancel</button>
+        </div>
+        <p class="profile-note">No account yet? <a href="membership.html">Create an account</a> on the membership page, then log in here.</p>
+      </div>
+      <div id="profileDetailsPanel" class="hidden">
+        <div class="profile-box"><span class="avatar">R</span><div><h3 id="profileName">Rational Gym Member</h3><p id="profilePlan">No plan selected • Active</p></div></div>
+        <div class="profile-actions">
+          <button class="btn btn-outline" id="editProfileBtn">Change Information</button>
+          <button class="btn btn-yellow" id="logoutBtn">Log Out</button>
+        </div>
+        <form class="profile-edit-form hidden" id="profileEditForm">
+          <h3>Edit Profile</h3>
+          <input id="editName" placeholder="Full Name" />
+          <label for="editPlan">Membership Plan</label>
+          <select id="editPlan">
+            <option value="">Select plan</option>
+            <option value="Essentials">Essentials</option>
+            <option value="Pro Performance">Pro Performance</option>
+            <option value="Elite Transformation">Elite Transformation</option>
+          </select>
+          <label for="editPassword">New Password</label>
+          <input id="editPassword" type="password" placeholder="New Password" />
+          <input id="editPasswordConfirm" type="password" placeholder="Confirm New Password" />
+          <div class="profile-actions">
+            <button type="button" class="btn btn-yellow" id="saveProfileBtn">Save Changes</button>
+            <button type="button" class="btn btn-outline" id="cancelEditBtn">Cancel</button>
+          </div>
+        </form>
+        <h3>My Schedule</h3>
+        <div id="profileSchedule" class="profile-schedule"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
